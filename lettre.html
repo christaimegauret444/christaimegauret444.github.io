@@ -35,7 +35,7 @@
     @page { size: A4; margin: 0; }
     html, body { background-color: #070d1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body { padding: 0; } .halo, .actions, nav { display: none !important; }
-    .entete { flex-wrap: nowrap; } .entete h1 { font-size: 23pt; } .coord { font-size: 9pt; }
+    .entete { flex-wrap: nowrap; } .entete h1 { font-size: 23pt; } .entete .titre { font-size: 8.4pt; white-space: nowrap; } .coord { font-size: 8.6pt; white-space: nowrap; }
     .feuille { max-width: none; width: 210mm; height: 297mm; border: 0; border-radius: 0; font-size: 10.4pt; padding: 13mm 16mm; }
   }
 </style>
@@ -45,7 +45,7 @@
 
 <article class="feuille">
   <div class="entete">
-    <div><h1>Aimé Christ <span>GAURET</span></h1><div class="titre mono">&gt; Développeur web en alternance · BTS SIO SLAM</div></div>
+    <div><h1>Aimé Christ <span>GAURET</span></h1><div class="titre mono">&gt; <span id="titre"></span> · BTS SIO SLAM</div></div>
     <div class="coord"><b>Tél.</b> +33 7 53 45 32 90<br><b>Mail</b> christaimegauret444@gmail.com<br><b>Lieu</b> Strasbourg<br><b>Portfolio</b> christaimegauret444.github.io</div>
   </div>
   <div class="trait"></div>
@@ -54,11 +54,11 @@
   <div class="texte">
     <p id="salut"></p>
     <p>Étudiant en première année de BTS SIO option SLAM à l'école IRIS MediaSchool de Strasbourg, <span id="p1"></span>
-    Je souhaite rejoindre une équipe où je pourrai coder chaque semaine sur des projets réels et apprendre au contact de développeurs expérimentés.</p>
+    <span id="p1b">J'aimerais intégrer une équipe où je pourrai travailler chaque semaine sur des projets réels et apprendre au contact de professionnels expérimentés.</span></p>
     <p>Depuis la rentrée, j'ai mené <b>trois projets complets</b> : un intranet d'entreprise sous Windows, un extranet pour les clients sous Linux et un site vitrine WordPress.
     J'y ai installé et configuré des applications web, créé des bases de données avec un compte dédié pour chacune, sécurisé les accès et mis en place des sauvegardes que j'ai testées.
     J'ai aussi conçu ce portfolio en HTML, CSS et JavaScript, et je l'ai mis en ligne sur GitHub Pages.
-    Aujourd'hui, je suis à l'aise avec le <b>HTML, le CSS et le SQL</b>, et j'apprends le <b>PHP</b> pour aller vers le full-stack.</p>
+    <span id="p2"></span></p>
     <p>Avant mon BTS, j'ai été <b>gérant adjoint d'un cybercafé pendant 22 mois</b>. J'y ai aidé chaque jour des clients sur leurs fichiers et leurs démarches en ligne,
     et j'ai géré l'activité en autonomie. Cette expérience m'a appris à expliquer simplement, à rester calme face à un problème et à tenir mes engagements.</p>
     <p><span id="p4"></span> Mes projets, mon parcours et mon CV sont visibles sur mon portfolio : <a href="https://christaimegauret444.github.io">christaimegauret444.github.io</a>.</p>
@@ -75,7 +75,7 @@
 </div>
 
 <script>
-// lettre personnalisee avec l'adresse : lettre.html?e=Entreprise&p=Poste&c=Madame%20Dupont
+// lettre personnalisee avec l'adresse : lettre.html?e=Entreprise&d=bdd&p=Poste&c=Madame%20Dupont
 const q = new URLSearchParams(location.search);
 const net = s => (s || "").trim().slice(0, 80);
 const E = net(q.get("e")), POSTE = net(q.get("p")), CONTACT = net(q.get("c"));
@@ -85,21 +85,40 @@ function remplir(id, morceaux) { const el = $(id); el.textContent = ""; morceaux
 
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 const d = new Date(); $("date").textContent = `Strasbourg, le ${d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}`;
-const poste = POSTE || "une alternance en développement web";
+// domaine du poste : lettre.html?d=bdd | web | dev  (sans d = alternance en informatique, version large)
+const DOM = {
+  info: { titre: "Alternance en informatique", poste: "une alternance en informatique",
+    intro: "en développement ou en bases de données",
+    p2: "Aujourd'hui, je suis à l'aise avec le <b>HTML, le CSS et le SQL</b>, et j'apprends le <b>PHP</b>. Je commence par le développement, mais ce qui m'attire le plus, ce sont les <b>bases de données</b> : à terme, je vise l'administration de bases de données et la data." },
+  bdd: { titre: "Alternance bases de données · SQL", poste: "une alternance en bases de données (SQL)",
+    intro: "dans les bases de données",
+    p2: "Le <b>SQL</b> est la partie que je préfère : création de bases, comptes dédiés, droits d'accès, sauvegardes et restaurations. J'apprends aussi le <b>PHP</b> pour relier les bases aux applications. À terme, je vise l'<b>administration de bases de données</b> et le <b>big data</b>." },
+  web: { titre: "Développeur web en alternance", poste: "une alternance en développement web",
+    intro: "en développement web",
+    p2: "Aujourd'hui, je suis à l'aise avec le <b>HTML, le CSS et le SQL</b>, et j'apprends le <b>PHP</b> pour aller vers le full-stack." },
+  dev: { titre: "Développeur d'applications en alternance", poste: "une alternance en développement d'applications",
+    intro: "en développement d'applications",
+    p2: "Aujourd'hui, je suis à l'aise avec le <b>SQL</b>, le <b>HTML</b> et le <b>CSS</b>, et j'apprends le <b>PHP</b> et le <b>JavaScript</b> pour créer des applications complètes, de la base de données jusqu'à l'interface." }
+};
+const choix = (q.get("d") || "").toLowerCase();
+const D = DOM[{ sql: "bdd", data: "bdd", bd: "bdd", dba: "bdd" }[choix] || choix] || DOM.info;
+$("titre").textContent = D.titre;
+$("p2").innerHTML = D.p2;                      // texte fixe ci-dessus, jamais celui de l'adresse
+const poste = POSTE || D.poste;
 
 if (E) {
   document.title = `Lettre de motivation · ${E} · Aimé Christ GAURET`;
   remplir("dest", [CONTACT ? `À l'attention de ${CONTACT}, ` : "À l'attention de l'équipe recrutement, ", fort(E)]);
   remplir("objet", [`candidature pour ${poste} chez `, fort(E)]);
-  remplir("p1", ["je souhaite rejoindre ", fort(E), ` pour ${poste}.`]);
+  $("p1b").textContent = "J'aimerais y travailler chaque semaine sur des projets réels et apprendre au contact de professionnels expérimentés.";
+  remplir("p1", ["je souhaite rejoindre ", fort(E), POSTE ? ` pour ${POSTE}.` : ` pour une alternance ${D.intro}.`]);
   remplir("p4", ["Je serais fier de mettre ma rigueur, mon envie d'apprendre vite et le souci d'un travail propre et documenté au service de ", fort(E), "."]);
 } else {
   $("dest").textContent = CONTACT ? `À l'attention de ${CONTACT}` : "À l'attention du responsable du recrutement";
   $("objet").textContent = `candidature pour ${poste}`;
-  $("p1").textContent = `je recherche ${poste}.`;
+  $("p1").textContent = POSTE ? `je recherche ${poste}.` : `je recherche une alternance ${D.intro}.`;
   $("p4").textContent = "Je vous apporterai de la rigueur, l'envie d'apprendre vite et le souci de livrer un travail propre et documenté.";
-}
-// « Madame Dupont » -> on écrit « Madame, » (usage français)
+}// « Madame Dupont » -> on écrit « Madame, » (usage français)
 const civ = /^(Madame|Monsieur)\b/i.exec(CONTACT);
 const appel = civ ? civ[1][0].toUpperCase() + civ[1].slice(1).toLowerCase() : "Madame, Monsieur";
 $("salut").textContent = appel + ",";

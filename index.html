@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aimé Christ GAURET · Développeur web en alternance</title>
+  <meta name="description" content="Portfolio d'Aimé Christ GAURET, étudiant en BTS SIO option SLAM à Strasbourg, en recherche d'alternance en développement web.">
+  <meta name="theme-color" content="#070d1a">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="halo h1"></div><div class="halo h2"></div>
+
+<nav class="menu">
+  <a href="#accueil" class="logo mono">&lt;AG<span>/</span>&gt;</a>
+  <button id="burger" aria-label="Ouvrir le menu">☰</button>
+  <div class="liens"></div>
+</nav>
+
+<main id="page"></main>
+
+<footer><span class="mono">&lt;/portfolio&gt;</span> · Aimé Christ GAURET · Strasbourg</footer>
+
+<!-- fenêtre de détail d'un projet -->
+<dialog id="fenetre"><button class="fermer" aria-label="Fermer">✕</button><div class="contenu"></div></dialog>
+<!-- galerie photo plein écran -->
+<dialog id="galerie"><button class="fermer" aria-label="Fermer">✕</button><button class="prec" aria-label="Précédente">‹</button>
+  <img alt="Photo de l'événement"><button class="suiv" aria-label="Suivante">›</button><span class="compteur mono"></span></dialog>
+
+<script src="contenu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

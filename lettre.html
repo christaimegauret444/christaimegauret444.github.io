@@ -85,18 +85,18 @@ function remplir(id, morceaux) { const el = $(id); el.textContent = ""; morceaux
 
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 const d = new Date(); $("date").textContent = `Strasbourg, le ${d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}`;
-// domaine du poste : lettre.html?d=bdd | web | dev  (sans d = alternance en informatique, version large)
+// domaine du poste : lettre.html?d=bdd | web | dev  (sans d = version large, informatique)
 const DOM = {
-  info: { titre: "Alternance en informatique", poste: "une alternance en informatique",
+  info: { titre: "En recherche d'alternance · informatique", poste: "une alternance en informatique",
     intro: "en développement ou en bases de données",
     p2: "Aujourd'hui, je suis à l'aise avec le <b>HTML, le CSS et le SQL</b>, et j'apprends le <b>PHP</b>. Je commence par le développement, mais ce qui m'attire le plus, ce sont les <b>bases de données</b> : à terme, je vise l'administration de bases de données et la data." },
-  bdd: { titre: "Alternance bases de données · SQL", poste: "une alternance en bases de données (SQL)",
+  bdd: { titre: "En recherche d'alternance · bases de données", poste: "une alternance en bases de données (SQL)",
     intro: "dans les bases de données",
     p2: "Le <b>SQL</b> est la partie que je préfère : création de bases, comptes dédiés, droits d'accès, sauvegardes et restaurations. J'apprends aussi le <b>PHP</b> pour relier les bases aux applications. À terme, je vise l'<b>administration de bases de données</b> et le <b>big data</b>." },
-  web: { titre: "Développeur web en alternance", poste: "une alternance en développement web",
+  web: { titre: "En recherche d'alternance · développement web", poste: "une alternance en développement web",
     intro: "en développement web",
     p2: "Aujourd'hui, je suis à l'aise avec le <b>HTML, le CSS et le SQL</b>, et j'apprends le <b>PHP</b> pour aller vers le full-stack." },
-  dev: { titre: "Développeur d'applications en alternance", poste: "une alternance en développement d'applications",
+  dev: { titre: "En recherche d'alternance · développement", poste: "une alternance en développement d'applications",
     intro: "en développement d'applications",
     p2: "Aujourd'hui, je suis à l'aise avec le <b>SQL</b>, le <b>HTML</b> et le <b>CSS</b>, et j'apprends le <b>PHP</b> et le <b>JavaScript</b> pour créer des applications complètes, de la base de données jusqu'à l'interface." }
 };

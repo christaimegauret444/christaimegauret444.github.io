@@ -40,13 +40,13 @@
 <body>
 <div class="halo h1"></div><div class="halo h2"></div>
 <div class="ed">
-  <p class="surtitre mono">outil personnel · à ne pas mettre en lien sur le site</p>
+  <p class="surtitre mono">admin</p>
   <h1>Éditeur du portfolio</h1>
-  <p class="aide">Ajoute, modifie ou supprime du contenu sans toucher au code.</p>
+  <p class="aide">Ajout / modification du contenu, puis export de contenu.js.</p>
   <ol class="etapes">
-    <li>Choisis une rubrique, remplis le formulaire, clique <b>Enregistrer</b>.</li>
-    <li>Pour des photos : copie-les d'abord dans le dossier <span class="mono">img/journal/</span> du portfolio, puis choisis-les avec le bouton (seul leur nom est retenu).</li>
-    <li>À la fin, clique <b>Télécharger contenu.js</b> et remplace l'ancien fichier <span class="mono">contenu.js</span> du dossier (ou colle-le sur GitHub).</li>
+    <li>Rubrique → formulaire → <b>Ajouter</b>.</li>
+    <li>Photos : les copier avant dans <span class="mono">img/journal/</span>.</li>
+    <li><b>Télécharger contenu.js</b> et remplacer l'ancien.</li>
   </ol>
   <div class="onglets" id="onglets"></div>
   <form class="carte" id="form"></form>
@@ -65,7 +65,7 @@ const C = structuredClone(window.CONTENU);
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-// champ : [clé, libellé, genre, options]  genre : t texte, a long texte, d date (AAAA-MM-JJ ou AAAA-MM), s choix, l liste (une par ligne), n nombre, c case, p photos
+// [cle, libelle, type, options] - t texte, a textarea, d date, s select, l liste, n nombre, c case, p photos
 const SCHEMA = {
   journal: { nom: "Journal", titre: "titre", sous: "date", champs: [["date","Date","d"],["type","Type","s",["conference","rencontre","immersion","salon","atelier","evenement"]],["titre","Titre","t"],["lieu","Lieu","t"],["resume","Résumé : ce que j'ai vu, appris, retenu","a"],["photos","Photos (dans img/journal/)","p"],["lien","Lien (facultatif)","t"]] },
   projets: { nom: "Projets", titre: "titre", sous: "date", champs: [["titre","Titre","t"],["date","Date","d"],["cadre","Cadre","s",["ecole","entreprise","perso"]],["type","Type","s",["site","logiciel","infrastructure"]],["resume","Résumé","a"],["points","Points forts (un par ligne)","l"],["tags","Technologies (une par ligne)","l"],["image","Image (ex. img/mon-projet.png)","t"],["adresse","Adresse affichée","t"],["lien","Lien du site","t"],["code","Lien du code (GitHub)","t"]] },
@@ -110,7 +110,7 @@ function liste() {
   const s = SCHEMA[onglet];
   if (s.unique) { $("#liste").innerHTML = ""; return; }
   $("#liste").innerHTML = (C[onglet] || []).map((x, i) => `<div class="ligne"><b>${esc(x[s.titre])}</b><span>${esc(x[s.sous] || "")}</span>
-    <button data-haut="${i}" title="Monter">↑</button><button data-ed="${i}">Modifier</button><button class="danger" data-sup="${i}">Supprimer</button></div>`).join("") || `<p class="aide">Rien pour l'instant : remplis le formulaire ci-dessus.</p>`;
+    <button data-haut="${i}" title="Monter">↑</button><button data-ed="${i}">Modifier</button><button class="danger" data-sup="${i}">Supprimer</button></div>`).join("") || `<p class="aide">Vide.</p>`;
 }
 function tout() { onglets(); formulaire(); liste(); $("#modif").textContent = modifs ? `${modifs} modification(s) non téléchargée(s)` : ""; }
 
@@ -143,10 +143,7 @@ document.addEventListener("change", e => {
 });
 
 function texte() {
-  return `// =====================================================================
-//  CONTENU DU PORTFOLIO – généré par editeur.html le ${new Date().toLocaleString("fr-FR")}
-//  Pour modifier : ouvre editeur.html, puis remplace ce fichier par le nouveau.
-// =====================================================================
+  return `// donnees du portfolio (modifiables avec editeur.html)
 window.CONTENU = ${JSON.stringify(C, null, 2)};
 `;
 }
@@ -155,7 +152,7 @@ $("#telecharger").onclick = () => {
   a.href = URL.createObjectURL(new Blob([texte()], { type: "text/javascript" }));
   a.download = "contenu.js"; a.click(); modifs = 0; tout();
 };
-$("#copier").onclick = async () => { await navigator.clipboard.writeText(texte()); $("#modif").textContent = "Copié ! Colle-le dans contenu.js sur GitHub."; };
+$("#copier").onclick = async () => { await navigator.clipboard.writeText(texte()); $("#modif").textContent = "Copié."; };
 window.onbeforeunload = () => modifs ? true : undefined;
 tout();
 </script>

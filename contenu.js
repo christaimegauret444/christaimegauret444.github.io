@@ -1,9 +1,4 @@
-// =====================================================================
-//  CONTENU DU PORTFOLIO – c'est le SEUL fichier à modifier.
-//  Le plus simple : ouvre  editeur.html , remplis le formulaire, télécharge
-//  le nouveau contenu.js et remplace celui-ci.
-//  Les rubriques vides n'apparaissent pas sur le site en ligne.
-// =====================================================================
+// donnees du portfolio (modifiables avec editeur.html)
 window.CONTENU = {
   "profil": {
     "prenom": "Aimé Christ",
@@ -29,11 +24,10 @@ window.CONTENU = {
 
   "apprends": ["PHP", "JavaScript", "Git et GitHub"],
 
-  // Journal : événements, conférences, rencontres, immersions, salons…
-  // type : conference, rencontre, immersion, salon, atelier, evenement
+  // types : conference, rencontre, immersion, salon, atelier, evenement
   "journal": [],
 
-  // Projets – cadre : ecole, entreprise, perso – type : site, logiciel, infrastructure
+  // cadre : ecole / entreprise / perso  -  type : site / logiciel / infrastructure
   "projets": [
     {
       "titre": "Site vitrine WordPress", "date": "2026-12", "cadre": "ecole", "type": "site",
@@ -58,7 +52,7 @@ window.CONTENU = {
     }
   ],
 
-  // Parcours – type : formation, emploi, stage, immersion, benevolat
+  // types : formation, emploi, stage, immersion, benevolat
   "parcours": [
     { "debut": "2026", "fin": "en cours", "type": "formation", "titre": "BTS SIO option SLAM", "lieu": "IRIS MediaSchool, Strasbourg", "resume": "Trois projets : intranet, extranet et site WordPress." },
     { "debut": "2023", "fin": "2025", "type": "emploi", "titre": "Gérant adjoint · Cybercafé", "lieu": "Abidjan", "resume": "22 mois. Assistance informatique aux clients (fichiers, démarches en ligne, saisie) et gestion de l'activité quotidienne." },
@@ -67,7 +61,7 @@ window.CONTENU = {
     { "debut": "", "fin": "en cours", "type": "benevolat", "titre": "Servant d'autel", "lieu": "Ma paroisse", "resume": "Sens du service, ponctualité et travail en équipe." }
   ],
 
-  // Compétences – niveau de 1 à 5 ; "apprend": true = en cours d'apprentissage (affiché en or)
+  // niveau 1 a 5, apprend = true -> jauge en or
   "competences": [
     { "nom": "HTML et CSS", "categorie": "Développement", "niveau": 4, "apprend": false, "preuve": "Portails des projets intranet et extranet, ce portfolio." },
     { "nom": "SQL (MariaDB / MySQL)", "categorie": "Développement", "niveau": 3, "apprend": false, "preuve": "Bases et comptes dédiés pour 11 applications web." },
@@ -80,25 +74,21 @@ window.CONTENU = {
     { "nom": "Bureautique (Word, Excel, PowerPoint)", "categorie": "Outils", "niveau": 5, "apprend": false, "preuve": "Rapports de projet de 18 à 30 pages." }
   ],
 
-  // Réussites
   "resultats": [],          // { "date": "2027-06", "titre": "Épreuve E4", "note": "16/20", "detail": "" }
   "certifications": [],     // { "date": "2027-03", "titre": "PIX", "organisme": "Pix", "lien": "" }
   "prix": [],               // { "date": "2027-05", "titre": "1er prix hackathon", "organisme": "", "detail": "" }
 
-  // Ce que tu peux apporter / proposer
   "services": [
     { "titre": "Création de site vitrine", "resume": "Un site WordPress clair, adapté au téléphone, avec mentions légales et formulaire de contact." },
     { "titre": "Assistance informatique", "resume": "Aide sur les fichiers, les démarches en ligne et les petits soucis du quotidien : 22 mois d'expérience au contact des clients." },
     { "titre": "Initiation à la bureautique", "resume": "Prise en main de Word, Excel et PowerPoint, à votre rythme." }
   ],
 
-  // Veille technologique (demandée en BTS SIO)
   "veille": [],             // { "date": "2027-01", "titre": "…", "source": "…", "lien": "https://…", "resume": "…" }
 
-  // Lettres de recommandation – mets le PDF seulement avec l'accord de la personne
+  // pdf seulement avec l'accord de la personne
   "recommandations": [],    // { "nom": "…", "role": "…", "entreprise": "…", "citation": "…", "pdf": "docs/…pdf" }
 
-  // Documents à télécharger
   "documents": [
     { "titre": "CV · alternance développeur web", "fichier": "docs/CV-Aime-Christ-GAURET.pdf" }
   ],

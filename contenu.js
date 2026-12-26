@@ -3,7 +3,7 @@ window.CONTENU = {
   "profil": {
     "prenom": "Aimé Christ",
     "nom": "GAURET",
-    "titre": "Développeur web en alternance · BTS SIO option SLAM",
+    "titre": "Étudiant BTS SIO option SLAM · en recherche d'alternance",
     "phrases": ["Développeur web front-end", "Étudiant BTS SIO SLAM", "En route vers le full-stack", "À la recherche d'une alternance"],
     "accroche": "Étudiant en BTS SIO option SLAM à Strasbourg. Je conçois des interfaces web en HTML et CSS et j'apprends le back-end, d'abord le SQL, maintenant le PHP. Je cherche une entreprise pour coder sur de vrais projets et progresser vers le full-stack.",
     "disponible": true,

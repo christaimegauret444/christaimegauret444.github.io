@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lettre de motivation · Aimé Christ GAURET</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { padding: 30px 12px 60px; }
+  .feuille { position: relative; max-width: 210mm; margin: 0 auto; padding: 13mm 16mm 16mm; border: 1px solid var(--bord); border-radius: 14px;
+    background: rgba(7, 13, 26, .86); backdrop-filter: blur(6px); font-size: 16px; line-height: 1.65; overflow: hidden; }
+  .entete { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .entete h1 { font-size: 34px; margin: 0; letter-spacing: -.5px; }
+  .entete h1 span { color: var(--cyan); }
+  .entete .titre { color: var(--cyan); font-size: 14px; margin-top: 6px; }
+  .coord { text-align: right; font-size: 14px; color: var(--doux); line-height: 1.75; }
+  .coord b { color: var(--cyan); font-weight: 600; }
+  .trait { height: 1.5px; margin: 22px 0 0; background: linear-gradient(90deg, var(--cyan), var(--violet) 60%, transparent); }
+  .meta { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 22px; color: var(--doux); font-size: 15px; }
+  .objet { margin-top: 20px; font: 600 15px "JetBrains Mono", monospace; color: #fff; border: 1px solid var(--bord); border-left: 3px solid var(--cyan);
+    background: var(--carte); border-radius: 8px; padding: 10px 14px; }
+  .objet em { font-style: normal; color: #64748b; }
+  .texte { margin-top: 20px; }
+  .texte p { margin-bottom: 13px; color: #dbe4ee; }
+  .texte b { color: #fff; font-weight: 600; }
+  .texte a { color: var(--cyan); }
+  .nom-e { color: var(--cyan); font-weight: 600; }
+  .signature { text-align: right; margin-top: 6px; }
+  .signature img { height: 58px; }
+  .signature p { font: 600 14px "JetBrains Mono", monospace; color: var(--cyan); margin-top: -4px; }
+  .actions { max-width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  @media (max-width: 640px) { .feuille { padding: 26px 18px; font-size: 15px; } .coord { text-align: left; } }
+  @media print {
+    @page { size: A4; margin: 0; }
+    html, body { background-color: #070d1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { padding: 0; } .halo, .actions, nav { display: none !important; }
+    .entete { flex-wrap: nowrap; } .entete h1 { font-size: 23pt; } .coord { font-size: 9pt; }
+    .feuille { max-width: none; width: 210mm; height: 297mm; border: 0; border-radius: 0; font-size: 10.4pt; padding: 13mm 16mm; }
+  }
+</style>
+</head>
+<body>
+<div class="halo h1"></div><div class="halo h2"></div>
+
+<article class="feuille">
+  <div class="entete">
+    <div><h1>Aimé Christ <span>GAURET</span></h1><div class="titre mono">&gt; Développeur web en alternance · BTS SIO SLAM</div></div>
+    <div class="coord"><b>Tél.</b> +33 7 53 45 32 90<br><b>Mail</b> christaimegauret444@gmail.com<br><b>Lieu</b> Strasbourg<br><b>Portfolio</b> christaimegauret444.github.io</div>
+  </div>
+  <div class="trait"></div>
+  <div class="meta"><span id="dest"></span><span id="date"></span></div>
+  <div class="objet"><em>// objet :</em> <span id="objet"></span></div>
+  <div class="texte">
+    <p id="salut"></p>
+    <p>Étudiant en première année de BTS SIO option SLAM à l'école IRIS MediaSchool de Strasbourg, <span id="p1"></span>
+    Je souhaite rejoindre une équipe où je pourrai coder chaque semaine sur des projets réels et apprendre au contact de développeurs expérimentés.</p>
+    <p>Depuis la rentrée, j'ai mené <b>trois projets complets</b> : un intranet d'entreprise sous Windows, un extranet pour les clients sous Linux et un site vitrine WordPress.
+    J'y ai installé et configuré des applications web, créé des bases de données avec un compte dédié pour chacune, sécurisé les accès et mis en place des sauvegardes que j'ai testées.
+    J'ai aussi conçu ce portfolio en HTML, CSS et JavaScript, et je l'ai mis en ligne sur GitHub Pages.
+    Aujourd'hui, je suis à l'aise avec le <b>HTML, le CSS et le SQL</b>, et j'apprends le <b>PHP</b> pour aller vers le full-stack.</p>
+    <p>Avant mon BTS, j'ai été <b>gérant adjoint d'un cybercafé pendant 22 mois</b>. J'y ai aidé chaque jour des clients sur leurs fichiers et leurs démarches en ligne,
+    et j'ai géré l'activité en autonomie. Cette expérience m'a appris à expliquer simplement, à rester calme face à un problème et à tenir mes engagements.</p>
+    <p><span id="p4"></span> Mes projets, mon parcours et mon CV sont visibles sur mon portfolio : <a href="https://christaimegauret444.github.io">christaimegauret444.github.io</a>.</p>
+    <p>Je suis disponible dès que possible, selon le calendrier d'alternance de l'école IRIS, et je serais heureux d'échanger avec vous lors d'un entretien.</p>
+    <p>Je vous prie d'agréer, <span id="formule"></span>, l'expression de mes salutations distinguées.</p>
+  </div>
+  <div class="signature"><img src="img/signature.png" alt=""><p>Aimé Christ GAURET</p></div>
+</article>
+
+<div class="actions">
+  <a class="btn plein" href="docs/CV-Aime-Christ-GAURET.pdf" target="_blank">Voir mon CV</a>
+  <a class="btn" href="index.html">Mon portfolio</a>
+  <button class="btn" onclick="print()" style="cursor:pointer;color:inherit;font:inherit;font-weight:600">Imprimer / PDF</button>
+</div>
+
+<script>
+// lettre personnalisee avec l'adresse : lettre.html?e=Entreprise&p=Poste&c=Madame%20Dupont
+const q = new URLSearchParams(location.search);
+const net = s => (s || "").trim().slice(0, 80);
+const E = net(q.get("e")), POSTE = net(q.get("p")), CONTACT = net(q.get("c"));
+const $ = id => document.getElementById(id);
+const fort = t => { const s = document.createElement("span"); s.className = "nom-e"; s.textContent = t; return s; };
+function remplir(id, morceaux) { const el = $(id); el.textContent = ""; morceaux.forEach(m => el.append(typeof m === "string" ? m : m)); }
+
+const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const d = new Date(); $("date").textContent = `Strasbourg, le ${d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}`;
+const poste = POSTE || "une alternance en développement web";
+
+if (E) {
+  document.title = `Lettre de motivation · ${E} · Aimé Christ GAURET`;
+  remplir("dest", [CONTACT ? `À l'attention de ${CONTACT}, ` : "À l'attention de l'équipe recrutement, ", fort(E)]);
+  remplir("objet", [`candidature pour ${poste} chez `, fort(E)]);
+  remplir("p1", ["je souhaite rejoindre ", fort(E), ` pour ${poste}.`]);
+  remplir("p4", ["Je serais fier de mettre ma rigueur, mon envie d'apprendre vite et le souci d'un travail propre et documenté au service de ", fort(E), "."]);
+} else {
+  $("dest").textContent = CONTACT ? `À l'attention de ${CONTACT}` : "À l'attention du responsable du recrutement";
+  $("objet").textContent = `candidature pour ${poste}`;
+  $("p1").textContent = `je recherche ${poste}.`;
+  $("p4").textContent = "Je vous apporterai de la rigueur, l'envie d'apprendre vite et le souci de livrer un travail propre et documenté.";
+}
+// « Madame Dupont » -> on écrit « Madame, » (usage français)
+const civ = /^(Madame|Monsieur)\b/i.exec(CONTACT);
+const appel = civ ? civ[1][0].toUpperCase() + civ[1].slice(1).toLowerCase() : "Madame, Monsieur";
+$("salut").textContent = appel + ",";
+$("formule").textContent = appel;
+</script>
+</body>
+</html>

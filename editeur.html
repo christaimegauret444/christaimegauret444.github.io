@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Éditeur du portfolio</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { padding-bottom: 60px; }
+  .ed { max-width: 1000px; margin: 0 auto; padding: 30px 5vw; }
+  .ed h1 { font-size: 34px; margin: 0 0 6px; }
+  .aide { color: var(--doux); font-size: 15px; }
+  .etapes { margin: 16px 0 24px 20px; color: #cbd5e1; font-size: 15px; }
+  .onglets { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+  .onglets button, .ed button { font: 600 14px "Space Grotesk", sans-serif; color: var(--texte); background: rgba(18,32,58,.6); border: 1px solid var(--bord); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .onglets button.actif { background: var(--cyan); color: var(--fond); border-color: var(--cyan); }
+  .onglets small { opacity: .7; }
+  form.carte { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  form.carte:hover { transform: none; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; color: var(--doux); }
+  label.large { grid-column: 1 / -1; }
+  label.case { flex-direction: row; align-items: center; gap: 8px; }
+  input, textarea, select { font: 15px "Space Grotesk", sans-serif; color: var(--texte); background: #0a1322; border: 1px solid var(--bord); border-radius: 8px; padding: 9px 11px; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--cyan); border-color: transparent; }
+  textarea { min-height: 90px; resize: vertical; }
+  .ed button.plein { background: linear-gradient(100deg, var(--cyan), var(--violet)); border: 0; color: #fff; }
+  .ed button.danger { color: #fca5a5; border-color: #7f1d1d; }
+  .liste { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+  .ligne { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--bord); border-radius: 10px; background: rgba(12,22,40,.7); }
+  .ligne b { flex: 1; font-weight: 600; }
+  .ligne span { color: var(--doux); font-size: 13px; }
+  .ligne button { padding: 4px 10px; }
+  .barre-bas { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 0; background: rgba(7,13,26,.92); backdrop-filter: blur(8px); border-top: 1px solid var(--bord); margin-top: 30px; }
+  .modif { color: var(--or); font-size: 14px; }
+  .actions { grid-column: 1 / -1; display: flex; gap: 10px; }
+  @media (max-width: 700px) { form.carte { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="halo h1"></div><div class="halo h2"></div>
+<div class="ed">
+  <p class="surtitre mono">outil personnel · à ne pas mettre en lien sur le site</p>
+  <h1>Éditeur du portfolio</h1>
+  <p class="aide">Ajoute, modifie ou supprime du contenu sans toucher au code.</p>
+  <ol class="etapes">
+    <li>Choisis une rubrique, remplis le formulaire, clique <b>Enregistrer</b>.</li>
+    <li>Pour des photos : copie-les d'abord dans le dossier <span class="mono">img/journal/</span> du portfolio, puis choisis-les avec le bouton (seul leur nom est retenu).</li>
+    <li>À la fin, clique <b>Télécharger contenu.js</b> et remplace l'ancien fichier <span class="mono">contenu.js</span> du dossier (ou colle-le sur GitHub).</li>
+  </ol>
+  <div class="onglets" id="onglets"></div>
+  <form class="carte" id="form"></form>
+  <div class="liste" id="liste"></div>
+  <div class="barre-bas">
+    <button class="plein" id="telecharger">⬇ Télécharger contenu.js</button>
+    <button id="copier">Copier le texte</button>
+    <a class="btn" href="index.html" target="_blank">Voir le site</a>
+    <span class="modif" id="modif"></span>
+  </div>
+</div>
+
+<script src="contenu.js"></script>
+<script>
+const C = structuredClone(window.CONTENU);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// champ : [clé, libellé, genre, options]  genre : t texte, a long texte, d date (AAAA-MM-JJ ou AAAA-MM), s choix, l liste (une par ligne), n nombre, c case, p photos
+const SCHEMA = {
+  journal: { nom: "Journal", titre: "titre", sous: "date", champs: [["date","Date","d"],["type","Type","s",["conference","rencontre","immersion","salon","atelier","evenement"]],["titre","Titre","t"],["lieu","Lieu","t"],["resume","Résumé : ce que j'ai vu, appris, retenu","a"],["photos","Photos (dans img/journal/)","p"],["lien","Lien (facultatif)","t"]] },
+  projets: { nom: "Projets", titre: "titre", sous: "date", champs: [["titre","Titre","t"],["date","Date","d"],["cadre","Cadre","s",["ecole","entreprise","perso"]],["type","Type","s",["site","logiciel","infrastructure"]],["resume","Résumé","a"],["points","Points forts (un par ligne)","l"],["tags","Technologies (une par ligne)","l"],["image","Image (ex. img/mon-projet.png)","t"],["adresse","Adresse affichée","t"],["lien","Lien du site","t"],["code","Lien du code (GitHub)","t"]] },
+  parcours: { nom: "Parcours", titre: "titre", sous: "debut", champs: [["debut","Début (année)","t"],["fin","Fin (ou « en cours »)","t"],["type","Type","s",["formation","emploi","stage","immersion","benevolat"]],["titre","Titre","t"],["lieu","Lieu","t"],["resume","Ce que j'y ai fait / appris","a"]] },
+  competences: { nom: "Compétences", titre: "nom", sous: "categorie", champs: [["nom","Compétence","t"],["categorie","Catégorie","s",["Développement","Systèmes","Outils","Savoir-être"]],["niveau","Niveau de 1 à 5","n"],["apprend","J'apprends encore","c"],["preuve","Preuve : où je l'ai utilisée","a"]] },
+  resultats: { nom: "Résultats d'examens", titre: "titre", sous: "date", champs: [["date","Date","d"],["titre","Épreuve","t"],["note","Note (ex. 16/20)","t"],["detail","Détail","a"]] },
+  certifications: { nom: "Certifications", titre: "titre", sous: "organisme", champs: [["date","Date","d"],["titre","Certification / licence","t"],["organisme","Organisme","t"],["lien","Lien de vérification","t"]] },
+  prix: { nom: "Prix et distinctions", titre: "titre", sous: "date", champs: [["date","Date","d"],["titre","Prix","t"],["organisme","Organisme","t"],["detail","Détail","a"]] },
+  services: { nom: "Services", titre: "titre", champs: [["titre","Service","t"],["resume","Description","a"]] },
+  veille: { nom: "Veille", titre: "titre", sous: "date", champs: [["date","Date","d"],["titre","Titre","t"],["source","Source","t"],["lien","Lien","t"],["resume","Mon résumé","a"]] },
+  recommandations: { nom: "Recommandations", titre: "nom", sous: "entreprise", champs: [["nom","Nom","t"],["role","Rôle","t"],["entreprise","Entreprise","t"],["citation","Phrase de la lettre","a"],["pdf","PDF de la lettre (ex. docs/reco.pdf)","t"]] },
+  documents: { nom: "Documents", titre: "titre", champs: [["titre","Titre","t"],["fichier","Fichier (ex. docs/lettre.pdf)","t"]] },
+  profil: { nom: "Profil", unique: true, champs: [["prenom","Prénom","t"],["nom","Nom","t"],["titre","Titre","t"],["phrases","Phrases qui s'écrivent (une par ligne)","l"],["accroche","Accroche","a"],["disponible","Disponible pour une alternance","c"],["ville","Ville","t"],["email","E-mail","t"],["linkedin","LinkedIn","t"],["github","GitHub","t"],["photo","Photo","t"],["cv","CV","t"]] },
+  divers: { nom: "Chiffres, langues…", unique: true, champs: [["apprends","En ce moment j'apprends (un par ligne)","l"],["langues","Langues (une par ligne)","l"],["interets","Centres d'intérêt (un par ligne)","l"],["chiffres","Chiffres clés : valeur | texte (un par ligne)","l"]] }
+};
+let onglet = "journal", edite = -1, modifs = 0;
+
+function onglets() {
+  $("#onglets").innerHTML = Object.entries(SCHEMA).map(([k, s]) => `<button class="${k === onglet ? "actif" : ""}" data-o="${k}">${s.nom}${s.unique ? "" : ` <small>${(C[k] || []).length}</small>`}</button>`).join("");
+}
+function valeurs() {
+  const s = SCHEMA[onglet];
+  if (onglet === "profil") return C.profil;
+  if (onglet === "divers") return { apprends: C.apprends, langues: C.langues, interets: C.interets, chiffres: C.chiffres.map(c => c.valeur + " | " + c.texte) };
+  return edite >= 0 ? C[onglet][edite] : {};
+}
+function formulaire() {
+  const s = SCHEMA[onglet], v = valeurs();
+  $("#form").innerHTML = s.champs.map(([k, lib, g, opt]) => {
+    const x = v[k];
+    if (g === "a") return `<label class="large">${lib}<textarea name="${k}">${esc(x)}</textarea></label>`;
+    if (g === "l") return `<label class="large">${lib}<textarea name="${k}">${esc((x || []).join("\n"))}</textarea></label>`;
+    if (g === "s") return `<label>${lib}<select name="${k}">${opt.map(o => `<option ${o === x ? "selected" : ""}>${o}</option>`).join("")}</select></label>`;
+    if (g === "c") return `<label class="case"><input type="checkbox" name="${k}" ${x ? "checked" : ""}> ${lib}</label>`;
+    if (g === "n") return `<label>${lib}<input type="number" min="1" max="5" name="${k}" value="${esc(x ?? 3)}"></label>`;
+    if (g === "p") return `<label class="large">${lib}<input type="file" accept="image/*" multiple data-photos="${k}"><textarea name="${k}" placeholder="img/journal/photo1.jpg">${esc((x || []).join("\n"))}</textarea></label>`;
+    if (g === "d") return `<label>${lib}<input name="${k}" placeholder="2027-01-15" value="${esc(x || (edite < 0 ? new Date().toISOString().slice(0, 10) : ""))}"></label>`;
+    return `<label class="${k === "titre" || k === "nom" ? "large" : ""}">${lib}<input name="${k}" value="${esc(x)}"></label>`;
+  }).join("") + `<div class="actions"><button class="plein" type="submit">${s.unique ? "Enregistrer" : edite >= 0 ? "Enregistrer les modifications" : "＋ Ajouter"}</button>${edite >= 0 ? `<button type="button" id="annuler">Annuler</button>` : ""}</div>`;
+}
+function liste() {
+  const s = SCHEMA[onglet];
+  if (s.unique) { $("#liste").innerHTML = ""; return; }
+  $("#liste").innerHTML = (C[onglet] || []).map((x, i) => `<div class="ligne"><b>${esc(x[s.titre])}</b><span>${esc(x[s.sous] || "")}</span>
+    <button data-haut="${i}" title="Monter">↑</button><button data-ed="${i}">Modifier</button><button class="danger" data-sup="${i}">Supprimer</button></div>`).join("") || `<p class="aide">Rien pour l'instant : remplis le formulaire ci-dessus.</p>`;
+}
+function tout() { onglets(); formulaire(); liste(); $("#modif").textContent = modifs ? `${modifs} modification(s) non téléchargée(s)` : ""; }
+
+$("#form").onsubmit = e => {
+  e.preventDefault();
+  const s = SCHEMA[onglet], f = new FormData(e.target), o = {};
+  s.champs.forEach(([k, , g]) => {
+    const v = (f.get(k) || "").toString().trim();
+    o[k] = g === "c" ? f.has(k) : g === "n" ? +v || 1 : (g === "l" || g === "p") ? v.split("\n").map(t => t.trim()).filter(Boolean) : v;
+  });
+  if (onglet === "profil") Object.assign(C.profil, o);
+  else if (onglet === "divers") { C.apprends = o.apprends; C.langues = o.langues; C.interets = o.interets; C.chiffres = o.chiffres.map(l => { const [a, ...b] = l.split("|"); return { valeur: a.trim(), texte: b.join("|").trim() }; }); }
+  else if (edite >= 0) C[onglet][edite] = o;
+  else (C[onglet] = C[onglet] || []).unshift(o);
+  modifs++; edite = -1; tout(); window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.addEventListener("click", e => {
+  const d = e.target.dataset;
+  if (d.o) { onglet = d.o; edite = -1; tout(); }
+  else if (d.ed) { edite = +d.ed; tout(); $("#form").scrollIntoView({ behavior: "smooth" }); }
+  else if (d.sup && confirm("Supprimer cet élément ?")) { C[onglet].splice(+d.sup, 1); modifs++; edite = -1; tout(); }
+  else if (d.haut && +d.haut > 0) { const l = C[onglet], i = +d.haut; [l[i - 1], l[i]] = [l[i], l[i - 1]]; modifs++; tout(); }
+  else if (e.target.id === "annuler") { edite = -1; tout(); }
+});
+document.addEventListener("change", e => {
+  const k = e.target.dataset.photos; if (!k) return;
+  const ta = e.target.form.elements[k];
+  const noms = [...e.target.files].map(f => "img/journal/" + f.name);
+  ta.value = [...ta.value.split("\n").filter(Boolean), ...noms].join("\n");
+});
+
+function texte() {
+  return `// =====================================================================
+//  CONTENU DU PORTFOLIO – généré par editeur.html le ${new Date().toLocaleString("fr-FR")}
+//  Pour modifier : ouvre editeur.html, puis remplace ce fichier par le nouveau.
+// =====================================================================
+window.CONTENU = ${JSON.stringify(C, null, 2)};
+`;
+}
+$("#telecharger").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([texte()], { type: "text/javascript" }));
+  a.download = "contenu.js"; a.click(); modifs = 0; tout();
+};
+$("#copier").onclick = async () => { await navigator.clipboard.writeText(texte()); $("#modif").textContent = "Copié ! Colle-le dans contenu.js sur GitHub."; };
+window.onbeforeunload = () => modifs ? true : undefined;
+tout();
+</script>
+</body>
+</html>

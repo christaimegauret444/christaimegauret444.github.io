@@ -91,7 +91,7 @@ window.CONTENU = {
 
   "documents": [
     { "titre": "CV · alternance développeur web", "fichier": "docs/CV-Aime-Christ-GAURET.pdf" },
-    { "titre": "Lettre de motivation · alternance", "fichier": "docs/Lettre-motivation-Aime-Christ-GAURET.pdf" }
+    { "titre": "Lettre de motivation · alternance informatique", "fichier": "docs/Lettre-motivation-Aime-Christ-GAURET.pdf" }
   ],
 
   "langues": ["Français courant (C2)", "Anglais intermédiaire (B1)", "Allemand (A2)"],

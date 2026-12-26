@@ -45,7 +45,7 @@ const RENDU = {
         <h1>${esc(P.prenom)}<br><span class="degrade">${esc(P.nom)}</span></h1>
         <p class="role mono">&gt; <span id="frappe">${esc(P.phrases[0])}</span><span class="curseur">_</span></p>
         <p class="accroche">${esc(P.accroche)}</p>
-        <div class="boutons"><a class="btn plein" href="${P.cv}" target="_blank">Télécharger mon CV</a><a class="btn" href="#projets">Voir mes projets</a></div>
+        <div class="boutons"><a class="btn plein" href="${P.cv}" target="_blank">Télécharger mon CV</a><a class="btn" href="lettre.html" target="_blank">Lettre de motivation</a><a class="btn" href="#projets">Voir mes projets</a></div>
       </div>
       <div class="hero-visuel">
         <div class="photo"><div class="anneau"></div><img src="${P.photo}" alt="Photo de ${esc(P.prenom)} ${esc(P.nom)}" onerror="this.remove()"><span class="mono">${esc(P.prenom[0] + P.nom[0])}</span></div>

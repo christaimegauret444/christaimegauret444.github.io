@@ -1,15 +1,12 @@
-// =====================================================================
-//  Moteur du portfolio : lit contenu.js et construit les pages.
-//  Tu n'as pas besoin de modifier ce fichier.
-// =====================================================================
+// portfolio - construit les pages a partir de contenu.js
 const C = window.CONTENU, P = C.profil;
-const LOCAL = location.protocol === "file:";               // sur ton PC : on montre aussi les rubriques vides
+const LOCAL = location.protocol === "file:"; // en local j'affiche aussi les rubriques vides
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 const date = d => { if (!d) return ""; const [a, m, j] = String(d).split("-"); return (j ? +j + " " : "") + (m ? MOIS[+m - 1] + " " : "") + a; };
 const tri = (l, k = "date") => [...l].sort((a, b) => String(b[k] || "").localeCompare(String(a[k] || "")));
-const vide = (txt) => LOCAL ? `<div class="vide"><b>Rubrique vide</b><p>${txt}</p><p class="mono">→ ouvre editeur.html pour ajouter le premier élément</p></div>` : "";
+const vide = (txt) => LOCAL ? `<div class="vide"><b>Rubrique vide</b><p>${txt}</p><p class="mono">→ editeur.html</p></div>` : "";
 const tags = l => l?.length ? `<div class="tags">${l.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : "";
 const LIB = {
   conference: "Conférence", rencontre: "Rencontre", immersion: "Immersion", salon: "Salon", atelier: "Atelier", evenement: "Événement",
@@ -17,7 +14,7 @@ const LIB = {
   formation: "Formation", emploi: "Emploi", stage: "Stage", benevolat: "Bénévolat"
 };
 
-// ---------------- Les pages ----------------
+// pages
 const PAGES = [
   { id: "accueil", nom: "Accueil", plein: () => true },
   { id: "journal", nom: "Journal", plein: () => C.journal.length },
@@ -70,7 +67,7 @@ const RENDU = {
   journal() {
     const l = tri(C.journal);
     return entete("journal", "ce que je vis", "Journal", "Conférences, rencontres, immersions, salons : ce que j'ai vu et appris.") +
-      (l.length ? filtres(l, "type", "journal") + `<div class="grille" id="journal">${l.map(carteJournal).join("")}</div>` : vide("Ajoute ton premier événement : date, titre, lieu, résumé et photos."));
+      (l.length ? filtres(l, "type", "journal") + `<div class="grille" id="journal">${l.map(carteJournal).join("")}</div>` : vide("Aucun événement pour l'instant."));
   },
 
   projets() {
@@ -93,7 +90,7 @@ const RENDU = {
       (l.length ? filtres(l, "categorie", "competences") + `<div class="grille" id="competences">${l.map(x => `<div class="carte competence" data-type="${esc(x.categorie)}">
         <span class="niveau ${x.apprend ? "app" : "ok"}">${x.apprend ? "j'apprends" : NIV[x.niveau] || ""}</span><h3>${esc(x.nom)}</h3>
         <div class="jauge${x.apprend ? " or" : ""}" style="--n:${(+x.niveau || 0) * 20}%"><i></i></div>${x.preuve ? `<p>${esc(x.preuve)}</p>` : ""}</div>`).join("")}</div>`
-        : vide("Ajoute une compétence : nom, catégorie, niveau de 1 à 5 et une preuve (projet où tu l'as utilisée)."));
+        : vide("Aucune compétence pour l'instant."));
   },
 
   reussites() {
@@ -113,12 +110,12 @@ const RENDU = {
   veille() {
     const l = tri(C.veille);
     return entete("veille", "ce que je surveille", "Veille technologique", "Les sujets que je suis pour rester à jour.") +
-      (l.length ? `<div class="grille">${l.map(x => `<article class="carte"><p class="date mono">${date(x.date)} · ${esc(x.source)}</p><h3>${esc(x.titre)}</h3><p>${esc(x.resume)}</p>${x.lien ? `<a class="lien" href="${esc(x.lien)}" target="_blank" rel="noopener">Lire la source →</a>` : ""}</article>`).join("")}</div>` : vide("Ajoute un article de veille : titre, source, lien et ton résumé."));
+      (l.length ? `<div class="grille">${l.map(x => `<article class="carte"><p class="date mono">${date(x.date)} · ${esc(x.source)}</p><h3>${esc(x.titre)}</h3><p>${esc(x.resume)}</p>${x.lien ? `<a class="lien" href="${esc(x.lien)}" target="_blank" rel="noopener">Lire la source →</a>` : ""}</article>`).join("")}</div>` : vide("Aucun article de veille pour l'instant."));
   },
 
   recommandations() {
     return entete("recommandations", "ce qu'on dit de moi", "Recommandations", "Ils ont travaillé avec moi.") +
-      (C.recommandations.length ? `<div class="grille">${C.recommandations.map(r => `<figure class="carte reco"><blockquote>“${esc(r.citation)}”</blockquote><figcaption><b>${esc(r.nom)}</b><span>${esc(r.role)}${r.entreprise ? " · " + esc(r.entreprise) : ""}</span></figcaption>${r.pdf ? `<a class="lien" href="${esc(r.pdf)}" target="_blank">Lire la lettre →</a>` : ""}</figure>`).join("")}</div>` : vide("Ajoute une recommandation : nom, rôle, entreprise et une phrase de la lettre. Demande toujours l'accord de la personne."));
+      (C.recommandations.length ? `<div class="grille">${C.recommandations.map(r => `<figure class="carte reco"><blockquote>“${esc(r.citation)}”</blockquote><figcaption><b>${esc(r.nom)}</b><span>${esc(r.role)}${r.entreprise ? " · " + esc(r.entreprise) : ""}</span></figcaption>${r.pdf ? `<a class="lien" href="${esc(r.pdf)}" target="_blank">Lire la lettre →</a>` : ""}</figure>`).join("")}</div>` : vide("Aucune recommandation pour l'instant."));
   },
 
   contact() {
@@ -147,7 +144,7 @@ function carteProjet(x) {
     <span class="lien">Voir le détail →</span></article>`;
 }
 
-// ---------------- Fenêtres (détail projet, galerie photo) ----------------
+// detail projet + galerie
 function ouvrir(html) { $("#fenetre .contenu").innerHTML = html; $("#fenetre").showModal(); }
 function detailProjet(i) {
   const x = C.projets[i];
@@ -159,7 +156,7 @@ let gal = [], gi = 0;
 function galerie(l, i) { gal = l; gi = i; montrer(); $("#galerie").showModal(); }
 function montrer() { $("#galerie img").src = gal[gi]; $("#galerie .compteur").textContent = `${gi + 1} / ${gal.length}`; }
 
-// ---------------- Navigation ----------------
+// navigation (ancres #)
 function afficher() {
   const id = (location.hash.slice(1) || "accueil");
   const page = visibles().find(p => p.id === id) || PAGES[0];
@@ -192,7 +189,7 @@ document.addEventListener("keydown", e => {
 $("#galerie .suiv").onclick = () => { gi = (gi + 1) % gal.length; montrer(); };
 $("#galerie .prec").onclick = () => { gi = (gi + gal.length - 1) % gal.length; montrer(); };
 
-// ---------------- Texte qui s'écrit tout seul ----------------
+// effet machine a ecrire
 let tmr;
 function taper() {
   clearTimeout(tmr); const z = $("#frappe"); if (!z || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
